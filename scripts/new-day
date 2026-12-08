@@ -1,0 +1,42 @@
+#!/bin/sh
+set -eu
+
+usage() {
+    echo "Usage: ./scripts/new-day DAY (1–12)" >&2
+    exit 2
+}
+
+[ "$#" -eq 1 ] || usage
+case "$1" in
+    [1-9]|0[1-9]|1[0-9]|2[0-5]) ;;
+    *) usage ;;
+esac
+
+cd "$(dirname "$0")/.."
+day=$(printf 'day%02d' "${1#0}")
+if ! mkdir "$day"; then
+    exit 1
+fi
+
+cat > "$day/solution.go" <<GO
+package main
+
+import "github.com/MrShanks/advent2026/common"
+
+func main() {
+	common.Run("$day", part1, part2)
+}
+
+func part1(lines []string) int {
+	// TODO: Solve part 1.
+	return 0
+}
+
+func part2(lines []string) int {
+	// TODO: Solve part 2.
+	return 0
+}
+GO
+
+touch "$day/input.txt" "$day/sample.txt"
+printf 'Created %s. Run the sample with: go run ./%s -sample\n' "$day" "$day"
